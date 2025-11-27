@@ -1,7 +1,7 @@
 #include "../include/building.h"
 #include "../include/soldier.h"
 
-// ===== Building =====
+// Building
 Building::Building(const std::string& n, int d) : name(n), durability(d) {}
 
 int Building::getDurability() const { return durability; }
@@ -12,17 +12,17 @@ void Building::defend() {
     std::cout << name << " is defending with " << durability << " durability.\n";
 }
 
-// ===== Tower =====
+// Tower 
 Tower::Tower(const std::string& n, int d, int arrows)
     : Building(n, d), arrowCount(arrows) {}
 
 void Tower::defend(Soldier* target) {
     if (arrowCount > 0) {
-        int damage = 20; // пример урона
+        int damage = 20; 
         std::cout << "Tower " << name << " shoots " << target->getName()
                   << " for " << damage << " damage! Arrows left: "
                   << arrowCount - 1 << "\n";
-        target->defend(damage); // вызываем defend цели
+        target->defend(damage); 
         arrowCount--;
     } else {
         std::cout << "Tower " << name << " has no arrows left!\n";
@@ -32,7 +32,7 @@ void Tower::defend(Soldier* target) {
 int Tower::getArrows() const { return arrowCount; }
 void Tower::setArrows(int arrows) { arrowCount = arrows; }
 
-// ===== Barracks =====
+// Barracks 
 
 
    Barracks::Barracks(const std::string& n, int d , int level )
@@ -48,7 +48,7 @@ void Tower::setArrows(int arrows) { arrowCount = arrows; }
                   << soldierTrainingLevel
                   << " and durability " << durability << "\n";
 
-        // Усиливаем солдат
+    
         for (Soldier* s : stationedUnits) {
             int moraleBoost = 5 * soldierTrainingLevel;
             s->increaseMorale(moraleBoost);
@@ -56,11 +56,11 @@ void Tower::setArrows(int arrows) { arrowCount = arrows; }
                       << " morale increased by " << moraleBoost << "\n";
         }
 
-        // Логика повреждения казармы
+        
         if (durability < 50) {
             std::cout << "Barracks " << name << " is heavily damaged! Soldiers fight harder!\n";
             for (Soldier* s : stationedUnits) {
-                s->increaseAttack(2); // повышаем силу атаки в опасной ситуации
+                s->increaseAttack(2); 
             }
         }
     }
@@ -93,7 +93,7 @@ void Tower::setArrows(int arrows) { arrowCount = arrows; }
         if (durability < 50) {
             std::cout << "Forge " << name << " is damaged! Weapons efficiency drops!\n";
             for (Soldier* s : nearbyUnits) {
-                s->decreaseAttack(5); // временно снижает силу атаки
+                s->decreaseAttack(5);
             }
         }
     }
